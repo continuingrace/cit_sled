@@ -4172,9 +4172,13 @@ function sceneShot() {
   const uwMax = w - EDGE * 2 - (tw + padX * 2) - gapMin;
   while (uw > uwMax && ufs > 9 * u) { ufs -= 0.5 * u; uw = uwAt(ufs); }
   x.save();
-  x.shadowColor = 'rgba(6,12,32,.62)'; x.shadowBlur = 11 * u; x.shadowOffsetY = 1.5 * u;
-  x.fillStyle = 'rgba(232,212,175,0.96)'; x.font = `500 ${ufs}px ${FONT_P}`;
-  x.fillText(url, EDGE, by + bh / 2 + 1 * u);
+  x.font = `500 ${ufs}px ${FONT_P}`; x.textAlign = 'left'; x.textBaseline = 'middle';
+  const uy = by + bh / 2 + 1 * u;
+  // 넓고 부드러운 그림자 → 밝은 눈밭에서도 형태가 남고, 좁고 진한 그림자 → 어두운 밤 하늘에서도 또렷하게
+  x.shadowColor = 'rgba(6,12,32,.55)'; x.shadowBlur = 14 * u; x.shadowOffsetY = 2 * u;
+  x.fillStyle = 'rgba(236,220,190,0.92)'; x.fillText(url, EDGE, uy);
+  x.shadowColor = 'rgba(4,8,22,.72)'; x.shadowBlur = 3.5 * u; x.shadowOffsetY = 0.8 * u;
+  x.fillStyle = 'rgba(247,237,215,0.97)'; x.fillText(url, EDGE, uy);
   x.restore();
   openShot(c, '장면 캡처', 'cit-sled-scene.jpg');
 }
