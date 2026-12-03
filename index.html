@@ -2006,7 +2006,7 @@ function makeVillager(o) {
 }
 
 // ===== 버전 표기 (배포할 때마다 이 값만 올린다) =====
-const APP_VER = 'v1.30';
+const APP_VER = 'v1.31';
 try { const av = document.getElementById('appVer'); if (av) av.textContent = APP_VER; } catch (e) { }
 
 // ===== 사운드 (효과음: Web Audio 직접 합성 / BGM: 실제 캐럴 MP3) =====
@@ -2648,11 +2648,10 @@ const CAMS = [[6.3, 3.0], [10.5, 5.4], [4.2, 1.9]];
 function chaseCam(dt, snap) {
   const r = G.R.racers[0]; trk(r.s, tt); wpos(r.s, r.u, r.hr, P0);
   const a = tt.th + r.phi * 0.55; cam.ang = snap ? a : cam.ang + (a - cam.ang) * Math.min(1, dt * 5);
-  const dx = Math.sin(cam.ang), dz = -Math.cos(cam.ang), wide = VW / VH > 1.15, [d0, h0] = CAMS[G.camMode], d = d0 + r.v * 0.045;
-  const hOff = wide ? 0.55 : 0, lookFwd = wide ? 12 : 9;
-  cT.pos.set(P0.x - dx * d, P0.y + h0 + hOff + tt.sl * d * 0.55 - Math.min(2, r.hr) * 0.3, P0.z - dz * d);
-  cT.look.set(P0.x + dx * lookFwd, P0.y + (wide ? 1.35 : 1.1) - tt.sl * (wide ? 6.2 : 5), P0.z + dz * lookFwd);
-  cT.fov = (wide ? 64 : 60) + Math.min(20, r.v * 0.42) + (r.boostT > 0 ? 6 : 0);
+  const dx = Math.sin(cam.ang), dz = -Math.cos(cam.ang), [d0, h0] = CAMS[G.camMode], d = d0 + r.v * 0.045;
+  cT.pos.set(P0.x - dx * d, P0.y + h0 + tt.sl * d * 0.55 - Math.min(2, r.hr) * 0.3, P0.z - dz * d);
+  cT.look.set(P0.x + dx * 9, P0.y + 1.1 - tt.sl * 5, P0.z + dz * 9);
+  cT.fov = 60 + Math.min(20, r.v * 0.42) + (r.boostT > 0 ? 6 : 0);
 }
 function menuCam(t) {
   const r = G.R.racers[0]; trk(r.s, tt); wpos(r.s, r.u, 0, P0); const c = Math.cos(tt.th), s = Math.sin(tt.th), ar = VW / VH, wide = ar > 1.15, sw = Math.sin(t * 0.35) * 0.35;
