@@ -2006,7 +2006,7 @@ function makeVillager(o) {
 }
 
 // ===== 버전 표기 (배포할 때마다 이 값만 올린다) =====
-const APP_VER = 'v1.31';
+const APP_VER = 'v1.32';
 try { const av = document.getElementById('appVer'); if (av) av.textContent = APP_VER; } catch (e) { }
 
 // ===== 사운드 (효과음: Web Audio 직접 합성 / BGM: 실제 캐럴 MP3) =====
@@ -4373,6 +4373,7 @@ function applyShotCanvas(c, swap) { // 다시 그린 폴라로이드를 미리�
       if (seq !== _shotSeq) return;
       $('#bSaveImg').href = _shotUrl; $('#shotImg').src = _shotUrl;
       $('#bShare').classList.toggle('hidden', !IS_DESKTOP && !s.can);
+      $('#bSaveImg').classList.toggle('hidden', IS_DESKTOP || s.can);
       if (swap) hidePolaroidPreview();
     }, 'image/jpeg', 0.92);
   } catch (e) { }
@@ -4381,20 +4382,20 @@ function openShot(c, title, name, polaroid) {
   let url = ''; try { url = c.toDataURL('image/jpeg', 0.92); } catch (e) { }
   G.shot = { file: null, can: false, url: '', data: url, name, title };
   $('#shotTitle').textContent = title; $('#shotImg').src = url; $('#bSaveImg').href = url; $('#bSaveImg').download = name;
-  $('#bShare').textContent = IS_DESKTOP ? '이미지 저장 & 공유하기' : '공유하기';
+  $('#bShare').textContent = '이미지 저장 & 공유하기';
   $('#bShare').classList.toggle('hidden', !IS_DESKTOP);
-  $('#bSaveImg').classList.toggle('hidden', IS_DESKTOP);
+  $('#bSaveImg').classList.toggle('hidden', true);
   const row = $('#shotMsgRow'); if (row) row.classList.toggle('hidden', !polaroid);
   hidePolaroidPreview();
   const nEl = $('#shotNote');
   if (polaroid) {
     nEl.innerHTML = IS_DESKTOP
-      ? '문구를 고치면 사진에 바로 반영돼요.<br>저장한 뒤 인스타그램에 올려 보세요.'
-      : '문구를 고치면 사진에 바로 반영돼요.<br>' + (IS_IOS ? '‘이미지 저장’을 누르면 사진 앱에 저장할 수 있어요.' : '저장한 뒤 인스타그램에 올려 보세요.');
+      ? '문구를 고치면 사진에 바로 반영돼요.<br>버튼 한 번으로 이미지 저장과 문구 복사가 돼요.'
+      : '문구를 고치면 사진에 바로 반영돼요.<br>아래 버튼으로 저장하거나 바로 공유해 보세요.';
   } else {
     nEl.textContent = IS_DESKTOP
-      ? '아래 [이미지 저장 & 공유하기]를 누르면 이미지 저장과 문구 복사가 한 번에 돼요.'
-      : (IS_IOS ? '위 이미지를 길게 눌러 ‘사진에 저장’을 선택해 주세요.' : '이미지를 저장한 뒤 인스타그램에 올려 주세요. 저장이 안 되면 이미지를 길게 눌러 저장하세요.');
+      ? '아래 버튼으로 이미지 저장과 초대 문구 복사가 한 번에 돼요.'
+      : '아래 버튼을 누르거나 이미지를 길게 눌러 저장·공유하세요.';
   }
   $('#shot').classList.remove('hidden');
   // iOS Safari는 data: URL + download를 무시하므로 Blob URL로 바꿔 준다 (이전 URL은 해제)
