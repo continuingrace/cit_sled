@@ -1392,7 +1392,7 @@ function stepRacer(R, r, inp, dt) {
       r.hr = g; r.air = false; r.lastVh = 0; r.landFx = 0.35;
       const e = Math.abs(wrapPi(r.psi - r.phi)), spins = Math.round(Math.abs(r.spin) / (2 * Math.PI));
       let kind = 'ok';
-      if (r.airT > 0.3) { if (e < 0.5) { kind = 'perfect'; r.boostT = Math.max(r.boostT, 0.7); r.tricks++; r.trickPts += 100 + spins * 200; } else if (e < 1.35) { kind = 'wobble'; r.v *= 0.82; r.wobT = 0.6; } else { kind = 'miss'; r.v *= 0.5; r.wobT = 1.2; } }
+      if (r.airT > 0.3) { if (e < 0.58) { kind = 'perfect'; r.boostT = Math.max(r.boostT, 0.7); r.tricks++; r.trickPts += 100 + spins * 200; } else if (e < 1.35) { kind = 'wobble'; r.v *= 0.82; r.wobT = 0.6; } else { kind = 'miss'; r.v *= 0.5; r.wobT = 1.2; } }
       r.psi = r.phi + (kind === 'perfect' || kind === 'ok' ? clamp(wrapPi(r.psi - r.phi), -0.3, 0.3) : 0);
       if (r.isPlayer) R.events.push({ t: 'land', kind, spins });
     }
@@ -2006,7 +2006,7 @@ function makeVillager(o) {
 }
 
 // ===== 버전 표기 (배포할 때마다 이 값만 올린다) =====
-const APP_VER = 'v1.29';
+const APP_VER = 'v1.30';
 try { const av = document.getElementById('appVer'); if (av) av.textContent = APP_VER; } catch (e) { }
 
 // ===== 사운드 (효과음: Web Audio 직접 합성 / BGM: 실제 캐럴 MP3) =====
@@ -2648,10 +2648,11 @@ const CAMS = [[6.3, 3.0], [10.5, 5.4], [4.2, 1.9]];
 function chaseCam(dt, snap) {
   const r = G.R.racers[0]; trk(r.s, tt); wpos(r.s, r.u, r.hr, P0);
   const a = tt.th + r.phi * 0.55; cam.ang = snap ? a : cam.ang + (a - cam.ang) * Math.min(1, dt * 5);
-  const dx = Math.sin(cam.ang), dz = -Math.cos(cam.ang), [d0, h0] = CAMS[G.camMode], d = d0 + r.v * 0.045;
-  cT.pos.set(P0.x - dx * d, P0.y + h0 + tt.sl * d * 0.55 - Math.min(2, r.hr) * 0.3, P0.z - dz * d);
-  cT.look.set(P0.x + dx * 9, P0.y + 1.1 - tt.sl * 5, P0.z + dz * 9);
-  cT.fov = 60 + Math.min(20, r.v * 0.42) + (r.boostT > 0 ? 6 : 0);
+  const dx = Math.sin(cam.ang), dz = -Math.cos(cam.ang), wide = VW / VH > 1.15, [d0, h0] = CAMS[G.camMode], d = d0 + r.v * 0.045;
+  const hOff = wide ? 0.55 : 0, lookFwd = wide ? 12 : 9;
+  cT.pos.set(P0.x - dx * d, P0.y + h0 + hOff + tt.sl * d * 0.55 - Math.min(2, r.hr) * 0.3, P0.z - dz * d);
+  cT.look.set(P0.x + dx * lookFwd, P0.y + (wide ? 1.35 : 1.1) - tt.sl * (wide ? 6.2 : 5), P0.z + dz * lookFwd);
+  cT.fov = (wide ? 64 : 60) + Math.min(20, r.v * 0.42) + (r.boostT > 0 ? 6 : 0);
 }
 function menuCam(t) {
   const r = G.R.racers[0]; trk(r.s, tt); wpos(r.s, r.u, 0, P0); const c = Math.cos(tt.th), s = Math.sin(tt.th), ar = VW / VH, wide = ar > 1.15, sw = Math.sin(t * 0.35) * 0.35;
@@ -3043,11 +3044,11 @@ async function copyShareText(txt) { // 카톡은 files와 함께 보내면 text�
   try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(txt); return true; } } catch (e) { }
   return false;
 }
-const SHARE_COPIED_NOTE = ' 참여 문구·링크도 복사됐어요! 카톡에 붙여넣기 하시면 돼요';
+const SHARE_COPIED_NOTE = ' 참여 문구·링크도 복사됐어요! 카톡에 붙여넣기하시면 돼요';
 // PC(윈도우·맥)에서는 공유 시트가 클립보드를 PNG로 덮어쓰는 문제가 있어,
 // 이미지 파일 저장 + 초대 문구/링크 클립보드 복사를 따로 처리한다.
 const IS_DESKTOP = !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const SHARE_DESKTOP_NOTE = '카드 이미지를 저장하고, 초대 문구·링크를 복사했어요! 카톡에 이미지를 올리고 붙여넣기 해 주세요.';
+const SHARE_DESKTOP_NOTE = '카드 이미지를 저장하고, 초대 문구·링크를 복사했어요! 카톡에 이미지를 올리고 붙여넣기해 주세요.';
 function downloadCardPng(cv, name) {
   try {
     cv.toBlob(b => {
@@ -4225,7 +4226,7 @@ const IS_IOS = /\b(iPad|iPhone|iPod)\b/i.test(navigator.userAgent) || (navigator
 let _shotUrl = null;
 function shotFallback() { // 저장이 막힌 환경: 화면의 이미지를 길게 눌러 저장하게 안내
   const s = G.shot; if (!s) return;
-  $('#shotNote').textContent = '위 이미지를 길게 눌러 ‘사진에 저장’을 선택해 주세요.';
+  if (IS_IOS) $('#shotNote').textContent = '위 이미지를 길게 눌러 ‘사진에 저장’을 선택해 주세요.';
   try { $('#shotImg').scrollIntoView({ block: 'center' }); } catch (e) { }
   if (s.url) { try { window.open(s.url, '_blank'); } catch (e) { } }
 }
@@ -4372,7 +4373,7 @@ function applyShotCanvas(c, swap) { // 다시 그린 폴라로이드를 미리�
       s.can = !!(navigator.canShare && navigator.canShare({ files: [s.file] }));
       if (seq !== _shotSeq) return;
       $('#bSaveImg').href = _shotUrl; $('#shotImg').src = _shotUrl;
-      $('#bShare').classList.toggle('hidden', !s.can);
+      $('#bShare').classList.toggle('hidden', !IS_DESKTOP && !s.can);
       if (swap) hidePolaroidPreview();
     }, 'image/jpeg', 0.92);
   } catch (e) { }
@@ -4381,26 +4382,38 @@ function openShot(c, title, name, polaroid) {
   let url = ''; try { url = c.toDataURL('image/jpeg', 0.92); } catch (e) { }
   G.shot = { file: null, can: false, url: '', data: url, name, title };
   $('#shotTitle').textContent = title; $('#shotImg').src = url; $('#bSaveImg').href = url; $('#bSaveImg').download = name;
-  $('#bShare').classList.add('hidden');
+  $('#bShare').textContent = IS_DESKTOP ? '이미지 저장 & 공유하기' : '공유하기';
+  $('#bShare').classList.toggle('hidden', !IS_DESKTOP);
+  $('#bSaveImg').classList.toggle('hidden', IS_DESKTOP);
   const row = $('#shotMsgRow'); if (row) row.classList.toggle('hidden', !polaroid);
   hidePolaroidPreview();
   const nEl = $('#shotNote');
-  if (polaroid) nEl.innerHTML = '문구를 고치면 사진에 바로 반영돼요.<br>' + (IS_IOS ? '‘이미지 저장’을 누르면 사진 앱에 저장할 수 있어요.' : '저장한 뒤 인스타그램에 올려 보세요.');
-  else nEl.textContent = IS_IOS ? '위 이미지를 길게 눌러 ‘사진에 저장’을 선택해 주세요.' : '이미지를 저장한 뒤 인스타그램에 올려 주세요. 저장이 안 되면 이미지를 길게 눌러 저장하세요.';
+  if (polaroid) {
+    nEl.innerHTML = IS_DESKTOP
+      ? '문구를 고치면 사진에 바로 반영돼요.<br>저장한 뒤 인스타그램에 올려 보세요.'
+      : '문구를 고치면 사진에 바로 반영돼요.<br>' + (IS_IOS ? '‘이미지 저장’을 누르면 사진 앱에 저장할 수 있어요.' : '저장한 뒤 인스타그램에 올려 보세요.');
+  } else {
+    nEl.textContent = IS_DESKTOP
+      ? '아래 [이미지 저장 & 공유하기]를 누르면 이미지 저장과 문구 복사가 한 번에 돼요.'
+      : (IS_IOS ? '위 이미지를 길게 눌러 ‘사진에 저장’을 선택해 주세요.' : '이미지를 저장한 뒤 인스타그램에 올려 주세요. 저장이 안 되면 이미지를 길게 눌러 저장하세요.');
+  }
   $('#shot').classList.remove('hidden');
   // iOS Safari는 data: URL + download를 무시하므로 Blob URL로 바꿔 준다 (이전 URL은 해제)
   applyShotCanvas(c);
 }
 async function doShare() {
-  const s = G.shot; if (!s || !s.can) return;
+  const s = G.shot; if (!s) return;
   const txt = 'CiT 썰매대작전에서 달렸어요! https://continuingrace.github.io/cit_sled/';
-  if (IS_DESKTOP) { // PC: 공유 시트가 클립보드를 파일로 덮어쓰므로 이미지 저장 + 문구 복사로 나눈다
+  if (IS_DESKTOP) { // PC: 공유 시트가 클립보드를 파일로 덮어쓰므로 이미지 저장 + 문구 복사로 합쳐서 처리
     const ok = await copyShareText(txt);
-    const dl = document.createElement('a'); dl.href = s.url; dl.download = s.name || 'cit-sled.jpg'; dl.rel = 'noopener';
+    const dl = document.createElement('a'); dl.href = s.url || s.data; dl.download = s.name || 'cit-sled.jpg'; dl.rel = 'noopener';
     document.body.appendChild(dl); dl.click(); dl.remove();
-    $('#shotNote').textContent = '이미지를 저장하고, 초대 문구·링크를 복사했어요! ' + (ok ? '' : '(자동 복사가 막혔으면 아래 [📋 초대 문구 복사]를 눌러 주세요) ') + '인스타그램에 이미지를 올리고 붙여넣기 해 주세요.';
+    $('#shotNote').innerHTML = ok
+      ? '이미지를 저장하고 문장을 복사했어요!<br>인스타그램에 이미지를 올리고 붙여넣기해 주세요.'
+      : '이미지를 저장했어요!<br>(자동 복사가 막혔으면 아래 [📋 초대 문구 복사]를 눌러 주세요)<br>인스타그램에 이미지를 올리고 붙여넣기해 주세요.';
     return;
   }
+  if (!s.can) return;
   try { await navigator.share({ files: [s.file], title: 'CiT 썰매대작전', text: txt }); } catch (e) { if (e && e.name !== 'AbortError') $('#shotNote').textContent = '공유 창을 열지 못했어요. 이미지를 저장한 뒤 Instagram에 올려 주세요.'; }
 }function orbitHint(v) { const h = $('#orbitHint'); if (h) h.classList.toggle('on', !!v); }
 function setResOpen(v) { G.resOpen = v; $('#result').classList.toggle('hidden', !v); const bar = !v && G.state === 'result'; $('#endbar').classList.toggle('hidden', !bar); orbitHint(bar); }
@@ -4428,7 +4441,9 @@ function buildUI() {
     if (IS_DESKTOP) shotCopy.classList.remove('hidden');
     shotCopy.onclick = async () => {
       const ok = await copyShareText('CiT 썰매대작전에서 달렸어요! https://continuingrace.github.io/cit_sled/');
-      $('#shotNote').textContent = ok ? '초대 문구와 링크를 클립보드에 복사했어요. 인스타·카톡에 붙여넣기 해 주세요.' : '자동 복사가 막혔어요. 위 주소를 직접 복사해 주세요: https://continuingrace.github.io/cit_sled/';
+      $('#shotNote').innerHTML = ok
+        ? '문장을 복사했어요!<br>인스타그램에 이미지를 올리고 붙여넣기해 주세요.'
+        : '자동 복사가 막혔어요. 위 주소를 직접 복사해 주세요:<br>https://continuingrace.github.io/cit_sled/';
     };
   }
   const bp = document.getElementById('bPhoto'); if (bp) bp.onclick = () => takePolaroid();
@@ -4587,14 +4602,14 @@ function buildUI() {
   const cvCopyBtn = $('#cvCopy');
   if (cvCopyBtn) cvCopyBtn.onclick = async () => {
     const c = G.cvCard; const ok = await copyShareText(shareCardText(c ? c.toName : '모두에게'));
-    shareNote(ok ? '초대 문구와 링크를 클립보드에 복사했어요. 카톡에 붙여넣기 해 주세요.' : '자동 복사가 막혔어요. 브라우저 주소창에서 한 번 더 눌러 보거나 문구를 직접 선택해 복사해 주세요.', ok ? 'good' : 'bad');
+    shareNote(ok ? '초대 문구와 링크를 클립보드에 복사했어요. 카톡에 붙여넣기해 주세요.' : '자동 복사가 막혔어요. 브라우저 주소창에서 한 번 더 눌러 보거나 문구를 직접 선택해 복사해 주세요.', ok ? 'good' : 'bad');
   };
   const cardCopyBtn = $('#cardCopy');
   if (cardCopyBtn) {
     if (IS_DESKTOP) cardCopyBtn.classList.remove('hidden');
     cardCopyBtn.onclick = async () => {
       const ok = await copyShareText(shareCardText(($('#cardToIn').value || '').trim()));
-      cardNoteText(ok ? '초대 문구와 링크를 클립보드에 복사했어요. 카톡에 붙여넣기 해 주세요.' : '자동 복사가 막혔어요. 브라우저 주소창에서 한 번 더 눌러 보거나 문구를 직접 선택해 복사해 주세요.', ok ? 'good' : 'bad');
+      cardNoteText(ok ? '초대 문구와 링크를 클립보드에 복사했어요. 카톡에 붙여넣기해 주세요.' : '자동 복사가 막혔어요. 브라우저 주소창에서 한 번 더 눌러 보거나 문구를 직접 선택해 복사해 주세요.', ok ? 'good' : 'bad');
     };
   }
   $('#cardView').addEventListener('click', (e) => { if (e.target && e.target.id === 'cardView') closeCardView(); });
