@@ -315,6 +315,9 @@ body.paused *{animation-play-state:paused!important}
 #cards .vcard .vc-share{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;padding:8px 6px;border-radius:999px;border:1px solid;border-color:currentColor;background:rgba(255,255,255,.42);color:inherit;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;cursor:pointer;opacity:.92}
 #cards .vcard .vc-share:hover{opacity:1}
 #cards .vcard .vc-share:active{transform:scale(.97)}
+#cards .vcard .vc-link{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;margin-top:6px;padding:7px 6px;border-radius:999px;border:1px dashed;border-color:currentColor;background:rgba(255,255,255,.22);color:inherit;font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;cursor:pointer;opacity:.86}
+#cards .vcard .vc-link:hover{opacity:1}
+#cards .vcard .vc-link:active{transform:scale(.97)}
 #cards .vin-empty{grid-column:1/-1;margin:0;text-align:center;font-size:12px;font-weight:500;line-height:1.7;color:var(--iv-sub);padding:22px 6px}
 /* 첫 화면에서 트리 구경하기 바 */
 #treebar{position:fixed;left:0;right:0;bottom:calc(3px - var(--vpd,0px));z-index:18;display:flex;gap:8px;justify-content:center;align-items:center;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px));pointer-events:none}
@@ -417,8 +420,10 @@ body.paused *{animation-play-state:paused!important}
 #cardView .cv-from{font-weight:700;max-width:64%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cardView .cv-to{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
 #cardView .cv-when{font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--cv-soft);opacity:.8;text-align:right}
-#cardView .cv-own{display:flex;justify-content:center;position:relative;z-index:3;margin:22px auto 0}
+#cardView .cv-own{display:flex;flex-direction:column;align-items:center;position:relative;z-index:3;margin:22px auto 0}
 #cardView .cv-own.hidden{display:none}
+#cardView .cv-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:10px}
+#cardView .cv-mini .cv-copy{margin:0}
 #cardView .cv-share{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:184px;box-sizing:border-box;padding:11px 24px;border-radius:999px;border:1px solid rgba(240,220,170,.46);background:rgba(13,22,38,.84);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);color:#f7e8c3;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.2;cursor:pointer;box-shadow:0 12px 30px rgba(4,8,26,.5),inset 0 1px 0 rgba(255,255,255,.12);transition:border-color .15s,background .15s,transform .1s}
 #cardView .cv-share:hover{background:rgba(20,32,54,.92);border-color:rgba(240,220,170,.72)}
 #cardView .cv-share:active{transform:scale(.97)}
@@ -427,6 +432,15 @@ body.paused *{animation-play-state:paused!important}
 #cardView .cv-note{margin:10px auto 0;max-width:min(360px,88vw);font-size:11.5px;line-height:1.55;font-weight:600;letter-spacing:-.01em;text-align:center;color:rgba(246,236,214,.78);text-shadow:0 1px 4px rgba(4,8,26,.6);min-height:0}
 #cardView .cv-note.bad{color:#ffb4ab}
 #cardView .cv-note.good{color:#c8e8c2}
+/* ?card=번호 링크로 연 엽서 아래 — 답장 카드 남기기 / 썰매 타러 가기 */
+#cardView .cv-relay{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px auto 0;padding:14px 12px 13px;border-radius:18px;border:1px solid rgba(240,220,170,.2);background:rgba(10,16,32,.62);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 14px 30px rgba(4,8,26,.32),inset 0 1px 0 rgba(255,255,255,.06)}
+#cardView .cv-relay.hidden{display:none}
+#cardView .cv-rbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;max-width:296px;box-sizing:border-box;padding:12px 18px;border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;cursor:pointer;transition:transform .12s,border-color .16s,background .16s}
+#cardView .cv-rbtn:active{transform:scale(.97)}
+#cardView .cv-rbtn.primary{border:1px solid rgba(248,236,205,.72);background:linear-gradient(180deg,rgba(232,208,150,.97),rgba(186,152,88,.97));color:#231c10;box-shadow:0 10px 24px rgba(4,8,26,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+#cardView .cv-rbtn.primary:hover{background:linear-gradient(180deg,#f0dcb2,#c2a269)}
+#cardView .cv-rbtn.ghost{border:1px solid rgba(240,220,170,.34);background:rgba(13,22,38,.78);color:#f6efdc}
+#cardView .cv-rbtn.ghost:hover{border-color:rgba(240,220,170,.66);background:rgba(20,31,52,.88)}
 /* 베이지 종이 위 버튼 — 어두운 모달용 밝은 글자색이 아니라 종이에 맞는 진한 잉크색 */
 .vin-copy{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:11px;border:1px solid rgba(110,88,58,.22);background:rgba(110,88,58,.08);color:#4a3f32;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
 .vin-copy:hover{color:#3a3128;background:rgba(110,88,58,.14);border-color:rgba(110,88,58,.34)}
@@ -446,6 +460,8 @@ body.paused *{animation-play-state:paused!important}
   #cardView .cv-msg{font-size:14px;line-height:1.74}
   #cardView .cv-post{width:96px;height:60px}
   #cardView .cv-x{top:-42px;right:0}
+  #cardView .cv-relay{margin-top:14px;padding:12px 10px 11px;gap:7px}
+  #cardView .cv-rbtn{padding:11px 14px;font-size:13px}
   #treebar{gap:4px;padding:11px 13px calc(12px + env(safe-area-inset-bottom,0px))}
   #treebar button{padding:10px 10px;font-size:12px;gap:4px;letter-spacing:-.02em}
   #treebar #tbSpot{width:36px;padding:10px 0;font-size:14px}
@@ -713,7 +729,8 @@ body.paused *{animation-play-state:paused!important}
     <div class="cv-foot"><b class="cv-from" id="cvFrom">From. 익명</b><span class="cv-to" id="cvTo">To. 모두에게</span></div>
     <div class="cv-when" id="cvWhen"></div>
   </div>
-  <div class="cv-own hidden" id="cvOwn"><button type="button" class="cv-share" id="cvShare" aria-label="내가 남긴 엽서 공유하기">💌 공유하기</button><button type="button" class="cv-copy hidden" id="cvCopy">📋 초대 문구 복사</button><p class="cv-note" id="cvNote"></p></div>
+  <div class="cv-relay hidden" id="cvRelay"><button type="button" class="cv-rbtn primary" id="cvReply"><span aria-hidden="true">🖋️</span>나도 답장 카드 남기기</button><button type="button" class="cv-rbtn ghost" id="cvSled"><span aria-hidden="true">🛷</span>썰매 타러 가기</button></div>
+  <div class="cv-own hidden" id="cvOwn"><button type="button" class="cv-share" id="cvShare" aria-label="내가 남긴 엽서 공유하기">💌 공유하기</button><div class="cv-mini"><button type="button" class="cv-copy hidden" id="cvCopy">📋 초대 문구 복사</button><button type="button" class="cv-copy" id="cvLink">🔗 카드 링크 복사</button></div><p class="cv-note" id="cvNote"></p></div>
 </div></div>
 <div id="shot" class="modal hidden"><div class="panel shotbox">
   <button class="x" id="bShotX" title="닫기" aria-label="장면 캡처 닫기"><b>✕</b></button>
@@ -2006,7 +2023,7 @@ function makeVillager(o) {
 }
 
 // ===== 버전 표기 (배포할 때마다 이 값만 올린다) =====
-const APP_VER = 'v1.33';
+const APP_VER = 'v1.34';
 try { const av = document.getElementById('appVer'); if (av) av.textContent = APP_VER; } catch (e) { }
 
 // ===== 사운드 (효과음: Web Audio 직접 합성 / BGM: 실제 캐럴 MP3) =====
@@ -2536,7 +2553,7 @@ async function boot() {
   scene.traverse(o => { if (o.isMesh || o.isPoints || o.isLine) { o.userData._fc = o.frustumCulled; o.frustumCulled = false; } });
   W.fireOn = true; W.update(0.016, 0, camera, 2000); W.fireOn = false; W.setTime(1); renderer.compile(scene, camera); renderer.render(scene, camera); W.setTime(0); renderer.render(scene, camera);
   scene.traverse(o => { if (o.userData._fc !== undefined) o.frustumCulled = o.userData._fc; });
-  buildUI(); initCards(); bindInput(); toMenu(true); loadCards(); fitBrand(); setTimeout(fitBrand, 120); setTimeout(fitBrand, 600);
+  buildUI(); initCards(); bindInput(); toMenu(true); loadCards().then(openCardFromLink); fitBrand(); setTimeout(fitBrand, 120); setTimeout(fitBrand, 600);
   try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitBrand()); } catch (e) { }
   try { let t = 0; const ro = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(fitBrand, 100); }); ro.observe(document.querySelector('#menu .brand')); } catch (e) { }
   const sh = Q.get('shot'); if (sh) devShot(sh); if (AUTO) setTimeout(() => startRace(), 50);
@@ -3036,6 +3053,13 @@ async function drawCardCanvas(card) { // card를 넘기면 그 카드(내 카드
   return cv;
 }
 const SHARE_URL = 'https://continuingrace.github.io/cit_sled/';
+// ---- 카드 전용 링크(?card=번호) : 복사해서 보내면 그 엽서가 바로 열린다 ----
+function cardLinkUrl(id) { const n = +id | 0; if (!(+id) || n < 1) return ''; return location.origin + location.pathname.replace(/index\.html$/, '') + '?card=' + n; }
+function cardLinkId() { const v = String(Q.get('card') || '').trim(); return /^[0-9]{1,9}$/.test(v) ? +v : 0; }
+async function copyCardLink(id) { // 복사 성공 여부만 돌려준다 (안내 문구는 부르는 쪽에서)
+  const url = cardLinkUrl(id); if (!url) return false;
+  return copyShareText(url);
+}
 function shareCardText(to) { // '모두에게'는 그대로, '혜련'은 '혜련에게' — '에게'가 이미 붙어 있으면 중복하지 않음
   const t = String(to || '').trim() || '모두에게';
   return (/에게$/.test(t) ? t : t + '에게') + ' 보내는 크리스마스 카드 🎄\n' + SHARE_URL;
@@ -3242,7 +3266,7 @@ function paintCards() {
       + '<p class="vc-msg">' + msgHtml(c.message) + '</p>'
       + '<div class="vc-foot"><b>From. ' + esc(c.name) + '</b><span>To. ' + esc(c.toName || '모두에게') + '</span></div>'
       + '<div class="vc-when">' + esc(cardWhen(c.createdAt)) + '</div>'
-      + (myCardById(c.id) ? '<div class="vc-own"><button type="button" class="vc-share" data-card-id="' + (c.id | 0) + '">💌 내 카드 공유하기</button></div>' : '')
+      + (myCardById(c.id) ? '<div class="vc-own"><button type="button" class="vc-share" data-card-id="' + (c.id | 0) + '">💌 내 카드 공유하기</button><button type="button" class="vc-link" data-card-id="' + (c.id | 0) + '">🔗 카드 링크 복사</button></div>' : '')
       + '</article>';
   }).join('');
 }
@@ -3322,10 +3346,17 @@ function initCards() {
     e.preventDefault(); e.stopPropagation();
     shareMyCard(+b.dataset.cardId);
   });
+  $('#cardList').addEventListener('click', async (e) => { // 목록에서 내 카드에만 붙는 카드 전용 링크(?card=번호) 복사
+    const b = e.target && e.target.closest ? e.target.closest('.vc-link') : null;
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const ok = await copyCardLink(+b.dataset.cardId);
+    cardNoteText(ok ? '카드 링크를 복사했어요. 붙여넣으면 이 엽서가 바로 열려요.' : '자동 복사가 막혔어요. 다시 한 번 눌러 주세요.', ok ? 'good' : 'bad');
+  });
   // 목록 아래 카드를 눌러도 트리 위 봉투와 똑같이 엽서 뷰어가 열린다
   const openListCard = (el) => { if (!el) return; const c = CARDS.find(q => +q.id === +(el.dataset.cardId | 0)); if (c) openCardView(c); };
   $('#cardList').addEventListener('click', (e) => {
-    if (!e.target || !e.target.closest || e.target.closest('.vc-share')) return;
+    if (!e.target || !e.target.closest || e.target.closest('.vc-share') || e.target.closest('.vc-link')) return;
     openListCard(e.target.closest('.vcard'));
   });
   $('#cardList').addEventListener('keydown', (e) => {
@@ -3543,6 +3574,7 @@ function openCardView(c) {
   const wh = $('#cvWhen'); if (wh) wh.textContent = c.createdAt ? cardWhen(c.createdAt) + ' · 트리에 걸린 엽서' : '';
   const own = myCardById(c.id), ow = $('#cvOwn');
   if (ow) ow.classList.toggle('hidden', !own);
+  const rel = $('#cvRelay'); if (rel) rel.classList.toggle('hidden', !(+G.cvLink && +G.cvLink === +c.id)); // ?card=번호 링크로 연 엽서에만 답장·썰매 버튼
   G.cvCard = c;
   const cn = $('#cvNote'); if (cn) { cn.textContent = ''; cn.className = 'cv-note'; }
   const cp = $('#cvCopy'); if (cp) cp.classList.toggle('hidden', !IS_DESKTOP);
@@ -3563,6 +3595,16 @@ function closeCardView() {
     m.classList.add('hidden'); m.classList.remove('closing'); m.setAttribute('aria-hidden', 'true');
     if (G.treeView && G.spinBeforeCard) { G.autoSpin = true; G.spinBeforeCard = false; }
   }, 230);
+}
+
+// ?card=번호 링크로 들어오면 그 엽서를 바로 펼친다 — 없거나 잘못된 번호면 조용히 메인 화면 그대로
+async function openCardFromLink() {
+  const id = cardLinkId(); if (!id) return;
+  if (CARDS_STATE !== 'ok') { try { await loadCards(); } catch (e) { } }
+  if (CARDS_STATE !== 'ok') return;
+  const c = CARDS.find(q => +q.id === id); if (!c) return;
+  G.cvLink = id;
+  openCardView(c);
 }
 
 // ---------- ❄️ 눈 던지기 (트리·360도 화면에서 화면을 탭해 눈덩이 투척) ----------
@@ -4604,6 +4646,30 @@ function buildUI() {
   if (cvCopyBtn) cvCopyBtn.onclick = async () => {
     const c = G.cvCard; const ok = await copyShareText(shareCardText(c ? c.toName : '모두에게'));
     shareNote(ok ? '초대 문구와 링크를 클립보드에 복사했어요. 카톡에 붙여넣기해 주세요.' : '자동 복사가 막혔어요. 브라우저 주소창에서 한 번 더 눌러 보거나 문구를 직접 선택해 복사해 주세요.', ok ? 'good' : 'bad');
+  };
+  const cvLinkBtn = $('#cvLink');
+  if (cvLinkBtn) cvLinkBtn.onclick = async () => { // 내 엽서의 ?card=번호 링크 복사
+    const c = G.cvCard; if (!c) return;
+    const ok = await copyCardLink(c.id);
+    shareNote(ok ? '카드 링크를 복사했어요. 붙여넣으면 이 엽서가 바로 열려요.' : '자동 복사가 막혔어요. 다시 한 번 눌러 주세요.', ok ? 'good' : 'bad');
+  };
+  const cvReplyBtn = $('#cvReply');
+  if (cvReplyBtn) cvReplyBtn.onclick = () => { // ?card= 링크로 연 엽서 → 바로 답장 카드 쓰기 (기존 작성 모달을 그대로 연다)
+    const c = G.cvCard;
+    auInit(); prepareTreeBgm();
+    closeCardView();
+    setTimeout(() => {
+      toggleCards(true);
+      const t = $('#cardToIn');
+      if (t && c && c.name && c.name !== '익명' && !t.value) { t.value = String(c.name).slice(0, CARD_NAME_MAX); renderCardPreview(); }
+    }, 180);
+  };
+  const cvSledBtn = $('#cvSled');
+  if (cvSledBtn) cvSledBtn.onclick = () => { // ?card= 링크로 연 엽서 → 엽서·트리를 덮고 메인(게임 시작) 화면으로
+    auInit();
+    closeCardView();
+    if (G.treeView) { closeTreeView(); return; }
+    toMenu(true);
   };
   const cardCopyBtn = $('#cardCopy');
   if (cardCopyBtn) {
