@@ -432,15 +432,15 @@ body.paused *{animation-play-state:paused!important}
 #cardView .cv-note{margin:10px auto 0;max-width:min(360px,88vw);font-size:11.5px;line-height:1.55;font-weight:600;letter-spacing:-.01em;text-align:center;color:rgba(246,236,214,.78);text-shadow:0 1px 4px rgba(4,8,26,.6);min-height:0}
 #cardView .cv-note.bad{color:#ffb4ab}
 #cardView .cv-note.good{color:#c8e8c2}
-/* ?card=번호 링크로 연 엽서 아래 — 답장 카드 남기기 / 썰매 타러 가기 */
-#cardView .cv-relay{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px auto 0;padding:14px 12px 13px;border-radius:18px;border:1px solid rgba(240,220,170,.2);background:rgba(10,16,32,.62);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 14px 30px rgba(4,8,26,.32),inset 0 1px 0 rgba(255,255,255,.06)}
+/* ?card=번호 링크로 연 엽서 아래 — 답장 카드 남기기 / 썰매 타러 가기 (바깥 박스 없이 버튼만) */
+#cardView .cv-relay{position:relative;z-index:3;display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:14px auto 0;width:100%;max-width:400px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 #cardView .cv-relay.hidden{display:none}
-#cardView .cv-rbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;max-width:296px;box-sizing:border-box;padding:12px 18px;border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;cursor:pointer;transition:transform .12s,border-color .16s,background .16s}
+#cardView .cv-rbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:13px 18px;border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;cursor:pointer;transition:transform .12s,border-color .16s,background .16s}
 #cardView .cv-rbtn:active{transform:scale(.97)}
-#cardView .cv-rbtn.primary{border:1px solid rgba(248,236,205,.72);background:linear-gradient(180deg,rgba(232,208,150,.97),rgba(186,152,88,.97));color:#231c10;box-shadow:0 10px 24px rgba(4,8,26,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+#cardView .cv-rbtn.primary{border:1px solid rgba(248,236,205,.72);background:linear-gradient(180deg,rgba(232,208,150,.97),rgba(186,152,88,.97));color:#231c10;box-shadow:0 10px 24px rgba(4,8,26,.34),inset 0 1px 0 rgba(255,255,255,.45)}
 #cardView .cv-rbtn.primary:hover{background:linear-gradient(180deg,#f0dcb2,#c2a269)}
-#cardView .cv-rbtn.ghost{border:1px solid rgba(240,220,170,.34);background:rgba(13,22,38,.78);color:#f6efdc}
-#cardView .cv-rbtn.ghost:hover{border-color:rgba(240,220,170,.66);background:rgba(20,31,52,.88)}
+#cardView .cv-rbtn.ghost{border:1px solid rgba(240,220,170,.3);background:rgba(15,23,42,.72);color:#f6efdc;box-shadow:none}
+#cardView .cv-rbtn.ghost:hover{border-color:rgba(240,220,170,.6);background:rgba(23,34,56,.82)}
 /* 베이지 종이 위 버튼 — 어두운 모달용 밝은 글자색이 아니라 종이에 맞는 진한 잉크색 */
 .vin-copy{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:11px;border:1px solid rgba(110,88,58,.22);background:rgba(110,88,58,.08);color:#4a3f32;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
 .vin-copy:hover{color:#3a3128;background:rgba(110,88,58,.14);border-color:rgba(110,88,58,.34)}
@@ -460,8 +460,8 @@ body.paused *{animation-play-state:paused!important}
   #cardView .cv-msg{font-size:14px;line-height:1.74}
   #cardView .cv-post{width:96px;height:60px}
   #cardView .cv-x{top:-42px;right:0}
-  #cardView .cv-relay{margin-top:14px;padding:12px 10px 11px;gap:7px}
-  #cardView .cv-rbtn{padding:11px 14px;font-size:13px}
+  #cardView .cv-relay{margin-top:13px;gap:9px}
+  #cardView .cv-rbtn{padding:12px 14px;font-size:13px}
   #treebar{gap:4px;padding:11px 13px calc(12px + env(safe-area-inset-bottom,0px))}
   #treebar button{padding:10px 10px;font-size:12px;gap:4px;letter-spacing:-.02em}
   #treebar #tbSpot{width:36px;padding:10px 0;font-size:14px}
@@ -2023,7 +2023,7 @@ function makeVillager(o) {
 }
 
 // ===== 버전 표기 (배포할 때마다 이 값만 올린다) =====
-const APP_VER = 'v1.34';
+const APP_VER = 'v1.35';
 try { const av = document.getElementById('appVer'); if (av) av.textContent = APP_VER; } catch (e) { }
 
 // ===== 사운드 (효과음: Web Audio 직접 합성 / BGM: 실제 캐럴 MP3) =====
